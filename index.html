@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wayfare — Find your stay</title>
+<meta name="description" content="Browse hotels across India by city, price and rating.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">Wayfare</span>
+      <span class="brand-tag">Hotel Register</span>
+    </a>
+    <div class="header-meta" id="headerMeta">— loading catalogue —</div>
+  </div>
+</header>
+
+<section class="hero">
+  <span class="eyebrow">500 properties · 12 cities</span>
+  <h1>Find a room worth arriving for.</h1>
+  <p>Search live listings pulled straight from the Hotel Search API — filter by city, price and rating, then check in to the details.</p>
+
+  <form class="search-bar" id="searchForm" role="search">
+    <input type="search" id="searchInput" name="search" placeholder="Search by hotel name or city — e.g. &quot;Goa&quot; or &quot;Regal Crescent&quot;" autocomplete="off">
+    <button type="submit">Search</button>
+  </form>
+</section>
+
+<div class="layout">
+
+  <aside class="filters" aria-label="Filter hotels">
+    <span class="eyebrow">Refine</span>
+    <h2>Filters</h2>
+
+    <div class="field">
+      <label for="locationSelect">City</label>
+      <select id="locationSelect">
+        <option value="">All cities</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Price range (₹ / night)</label>
+      <div class="range-row">
+        <input type="number" id="minPrice" placeholder="Min" min="0" step="100">
+        <input type="number" id="maxPrice" placeholder="Max" min="0" step="100">
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Minimum rating</label>
+      <div class="chip-row" id="ratingChips">
+        <span class="chip" data-value="0">Any</span>
+        <span class="chip" data-value="3">3+</span>
+        <span class="chip" data-value="3.5">3.5+</span>
+        <span class="chip" data-value="4">4+</span>
+        <span class="chip" data-value="4.5">4.5+</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="pageSize">Results per page</label>
+      <select id="pageSize">
+        <option value="12" selected>12</option>
+        <option value="24">24</option>
+        <option value="48">48</option>
+      </select>
+    </div>
+
+    <button class="reset" id="resetFilters" type="button">Clear filters</button>
+  </aside>
+
+  <main>
+    <div class="results-bar">
+      <div class="results-count" id="resultsCount">Loading hotels…</div>
+      <div class="sort-control">
+        <label for="sortSelect">Sort by</label>
+        <select id="sortSelect">
+          <option value="">Featured</option>
+          <option value="price">Price: low to high</option>
+          <option value="-price">Price: high to low</option>
+          <option value="-rating">Rating: high to low</option>
+          <option value="rating">Rating: low to high</option>
+          <option value="name">Name: A–Z</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid" id="hotelGrid" aria-live="polite">
+      <!-- cards injected by script.js -->
+    </div>
+
+    <nav class="pagination" id="pagination" aria-label="Pagination"></nav>
+  </main>
+</div>
+
+<footer class="site-footer">
+  Wayfare · a demo front end for the Hotel Search API · data refreshes on every search
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
